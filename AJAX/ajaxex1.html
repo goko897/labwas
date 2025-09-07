@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Example</title>
+</head>
+<body>
+
+    <button id="fetchButton">Fetch Products</button>
+    <div id="productInfo"></div>
+
+    <script>
+
+        document.getElementById('fetchButton').addEventListener('click', function() {
+ 
+            fetch('ajaxex1.php') 
+                .then(response => response.json()) 
+                .then(data => {
+                    const productInfoDiv = document.getElementById('productInfo'); 
+                    productInfoDiv.innerHTML = '';
+                    data.forEach(product => {
+                        const productDiv = document.createElement('div');
+                        productDiv.innerHTML = `Name: ${product.name}, Price: $${product.price}`;
+                        productInfoDiv.appendChild(productDiv);
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+        });
+
+    </script>
+</body>
+</html>
